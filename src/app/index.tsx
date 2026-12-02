@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import Dino from "@/components/dino";
@@ -18,7 +18,12 @@ export default function HomeScreen() {
   const { obstacles } = useObstacles(gameStarted);
  const { collision } = useCollision(obstacles, dinoBottom)
 
+useEffect(() => {
+  if (!collision) return;
 
+  console.log("COLISÃO DETECTADA! GAME OVER!");
+  setGameStarted(false);
+}, [collision]);
 
   const play = () => {
     setGameStarted(true);

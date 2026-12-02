@@ -1,5 +1,6 @@
-import { GAME_CONFIG } from "@/constants/gameConfig";
+import { useEffect, useRef, useState } from "react";
 import { Animated } from "react-native";
+import { GAME_CONFIG } from "@/constants/gameConfig";
 
 type ObstacleData = {
   id: number;
@@ -8,29 +9,49 @@ type ObstacleData = {
 };
 
 export default function useCollision(
-  obstacle: ObstacleData[],
+  obstacles: ObstacleData[],
   dinoBottom: Animated.Value,
 ) {
   const dinoLeft = GAME_CONFIG.dino.left;
   const dinoRight = GAME_CONFIG.dino.width + dinoLeft;
-  let dinoY = 0;
-  dinoBottom.addListener((dados) => {
-    dinoY = dados.value;
-  });
-  const dinoTop = dinoY + GAME_CONFIG.dino.height;
-  let collision = false;
-  obstacle.forEach((obstacle) => {
-    const cactoLeft = obstacle.x;
-    const cactoWidth = obstacle.count * GAME_CONFIG.obstacle.width;
-    const cactoRight = cactoLeft + cactoWidth;
-    const cactoBottom = GAME_CONFIG.groundBottom;
-    const cactoTop = cactoBottom + GAME_CONFIG.obstacle.height;
-    const horizontalCollision = dinoLeft < cactoRight && dinoRight > cactoLeft;
-    const verticalCollision = dinoY < cactoTop && dinoTop > cactoBottom;
-    const isColliding = horizontalCollision && verticalCollision === true;
-    collision = collision || isColliding;
-  });
-  return {
-    collision,
-  };
+
+  const dinoY = useRef(GAME_CONFIG.dino.initialBottom);
+  const [collision, setCollision] = useState(false);
+
+  useEffect(() => {
+    const listenerId = dinoBottom.addListener(({ value }) => {
+      dinoY.current = value;
+    });
+
+    return () => {
+      dinoBottom.removeListener(listenerId);
+    };
+  }, [dinoBottom]);
+
+  useEffect(() => {
+    const dinoTop = dinoY.current + GAME_CONFIG.dino.height;
+
+    const isColliding = obstacles.some((obstacle) => {
+      const cactoLeft = obstacle.x;
+      const cactoWidth = obstacle.count * GAME_CONFIG.obstacle.width;
+      const cactoRight = cactoLeft + cactoWidth;
+
+      const cactoBottom = GAME_CONFIG.groundBottom;
+      const cactoTop = cactoBottom + GAME_CONFIG.obstacle.height;
+
+      const horizontalCollision =
+        dinoLeft < cactoRight && dinoRight > cactoLeft;
+
+      const verticalCollision =
+        dinoY.current < cactoTop && dinoTop > cactoBottom;
+
+      return horizontalCollision && verticalCollision;
+    });
+
+    if (isColliding) {
+      setCollision(true);
+    }
+  }, [obstacles]);
+
+  return { collision };
 }
