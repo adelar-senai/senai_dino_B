@@ -9,15 +9,17 @@ import StartScreen from "@/components/startScreen";
 import useDino from "@/hooks/useDino";
 import useObstacles from "@/hooks/useObstacles";
 
+import useCollision from "@/hooks/useCollision"
+
 export default function HomeScreen() {
   const [gameStarted, setGameStarted] = useState(false);
 
   const { dinoBottom, jump } = useDino();
   const { obstacles } = useObstacles(gameStarted);
+ const { collision } = useCollision(obstacles, dinoBottom)
 
 
 
-  // Função do pulo
   const play = () => {
     setGameStarted(true);
   };
