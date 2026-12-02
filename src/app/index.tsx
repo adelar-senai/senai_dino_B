@@ -15,7 +15,7 @@ export default function HomeScreen() {
   const { dinoBottom, jump } = useDino();
   const { obstacles } = useObstacles(gameStarted);
 
-  const dinoBottom = useRef(new Animated.Value(352)).current;
+
 
   // Função do pulo
   const play = () => {
