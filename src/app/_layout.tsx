@@ -1,15 +1,5 @@
-import { DarkTheme, Stack, ThemeProvider, DefaultTheme } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
-
-import { AnimatedSplashOverlay } from "@/components/animated-icon";
-
-SplashScreen.preventAutoHideAsync();
+import { Stack } from "expo-router";
 
 export default function TabLayout() {
-  return (
-    <ThemeProvider value={DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <Stack screenOptions={{ headerShown: false }} />
-    </ThemeProvider>
-  );
+  return <Stack screenOptions={{ headerShown: false }} />;
 }

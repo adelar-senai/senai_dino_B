@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import Dino from "@/components/dino";
@@ -9,15 +9,22 @@ import StartScreen from "@/components/startScreen";
 import useDino from "@/hooks/useDino";
 import useObstacles from "@/hooks/useObstacles";
 
+import useCollision from "@/hooks/useCollision"
+
 export default function HomeScreen() {
   const [gameStarted, setGameStarted] = useState(false);
 
   const { dinoBottom, jump } = useDino();
   const { obstacles } = useObstacles(gameStarted);
+ const { collision } = useCollision(obstacles, dinoBottom)
 
-  const dinoBottom = useRef(new Animated.Value(352)).current;
+useEffect(() => {
+  if (!collision) return;
 
-  // Função do pulo
+  console.log("COLISÃO DETECTADA! GAME OVER!");
+  setGameStarted(false);
+}, [collision]);
+
   const play = () => {
     setGameStarted(true);
   };

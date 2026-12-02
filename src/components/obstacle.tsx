@@ -19,7 +19,7 @@ export default function Obstacle({ x, count }: Props) {
       {Array.from({ length: count }).map((_, index) => (
         <Image
           key={index}
-          source={require("@/assets/images/Dino.jpg")}
+          source={require("@/assets/images/cacto.jpg")}
           style={styles.obstacleImage}
         />
       ))}
