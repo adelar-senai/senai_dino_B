@@ -9,26 +9,38 @@ import StartScreen from "@/components/startScreen";
 import useDino from "@/hooks/useDino";
 import useObstacles from "@/hooks/useObstacles";
 
-import useCollision from "@/hooks/useCollision"
+import useCollision from "@/hooks/useCollision";
+
+import GameOverScreen from "@/components/gameOverScreen";
 
 export default function HomeScreen() {
   const [gameStarted, setGameStarted] = useState(false);
+  const [gameOver, setGameOver] = useState(false);
 
-  const { dinoBottom, jump } = useDino();
-  const { obstacles } = useObstacles(gameStarted);
- const { collision } = useCollision(obstacles, dinoBottom)
+  const { dinoBottom, jump, resetDino } = useDino();
+  const { obstacles, resetObstacles } = useObstacles(gameStarted);
+  const { collision, resetCollision } = useCollision(obstacles, dinoBottom);
 
-useEffect(() => {
-  if (!collision) return;
+  useEffect(() => {
+    if (!collision) return;
 
-  console.log("COLISÃO DETECTADA! GAME OVER!");
-  setGameStarted(false);
-}, [collision]);
+    console.log("COLISÃO DETECTADA! GAME OVER!");
+    setGameOver(true);
+  }, [collision]);
 
   const play = () => {
     setGameStarted(true);
   };
 
+  const restart = () => {
+    setGameOver(false);
+    resetCollision();
+    resetObstacles();
+    resetDino();
+  };
+  if (gameOver) {
+    return <GameOverScreen onRestart={restart} />;
+  }
   if (!gameStarted) {
     return <StartScreen onPlay={play} />;
   }
