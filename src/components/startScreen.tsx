@@ -1,4 +1,3 @@
-
 import { Image, Pressable, StyleSheet, View } from "react-native";
 
 type Props = {

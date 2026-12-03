@@ -53,5 +53,9 @@ export default function useCollision(
     }
   }, [obstacles]);
 
-  return { collision };
+  function resetCollision() {
+    setCollision(false);
+  }
+
+  return { collision, resetCollision };
 }

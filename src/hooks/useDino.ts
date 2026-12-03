@@ -7,6 +7,11 @@ export default function useDino() {
     new Animated.Value(GAME_CONFIG.dino.initialBottom),
   ).current;
 
+  const resetDino = () => {
+    dinoBottom.stopAnimation();
+    dinoBottom.setValue(GAME_CONFIG.dino.initialBottom);
+  };
+
   const [isJumping, setIsJumping] = useState(false);
 
   const jump = () => {
@@ -37,5 +42,6 @@ export default function useDino() {
     dinoBottom,
     isJumping,
     jump,
+    resetDino,
   };
 }

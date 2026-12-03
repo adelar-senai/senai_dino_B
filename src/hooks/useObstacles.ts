@@ -14,6 +14,15 @@ export default function useObstacles(gameStarted: boolean) {
     { id: 3, x: 1200, count: 2 },
   ]);
 
+  const initialObstacles: ObstacleData[] = [
+    { id: 1, x: 400, count: 1 },
+    { id: 2, x: 800, count: 3 },
+    { id: 3, x: 1200, count: 2 },
+  ];
+  const resetObstacles = () => {
+    setObstacles(initialObstacles);
+  };
+
   const moveObstacles = () => {
     setObstacles((prevObstacles) => {
       const rightMostObstacle = Math.max(
@@ -61,5 +70,6 @@ export default function useObstacles(gameStarted: boolean) {
 
   return {
     obstacles,
+    resetObstacles,
   };
 }
