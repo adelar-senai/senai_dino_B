@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
+import FrontMountains from "@/components/FrontMountains";
+import BackMountains from "@/components/BackMountains";
 import Dino from "@/components/dino";
-import Obstacle from "@/components/obstacle";
 import Ground from "@/components/ground";
+import Obstacle from "@/components/obstacle";
 import StartScreen from "@/components/startScreen";
 
 import useDino from "@/hooks/useDino";
+import { useBackgroundFrontMountains } from "@/hooks/useFrontMountains";
+import { useBackgroundBackMountains } from "@/hooks/useBackMountains";
 import useObstacles from "@/hooks/useObstacles";
 
 import useCollision from "@/hooks/useCollision";
@@ -32,6 +36,9 @@ export default function HomeScreen() {
     setGameStarted(true);
   };
 
+  const frontMountains = useBackgroundFrontMountains(gameStarted);
+  const backMountains = useBackgroundBackMountains(gameStarted);
+
   const restart = () => {
     setGameOver(false);
     resetCollision();
@@ -55,6 +62,14 @@ export default function HomeScreen() {
         ))}
 
         <Dino bottom={dinoBottom} />
+
+        {frontMountains.map((item) => (
+          <FrontMountains key={item.id} x={item.x} />
+        ))}
+
+        {backMountains.map((item) => (
+          <BackMountains key={item.id} x={item.x} />
+        ))}
       </Pressable>
     </View>
   );

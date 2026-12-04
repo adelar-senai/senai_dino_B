@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
     left: GAME_CONFIG.dino.left,
     width: GAME_CONFIG.dino.width,
     height: GAME_CONFIG.dino.height,
+    zIndex: 2,
   },
 
   dinoImage: {

@@ -1,8 +1,13 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, Image } from "react-native";
 import { GAME_CONFIG } from "../constants/gameConfig";
 
 export default function Ground() {
-  return <View style={styles.ground} />;
+  return <View style={styles.ground}>
+    <Image
+      source={require("@/assets/images/ground.png")}
+      style={styles.groundImage}
+    />
+  </View>;
 }
 
 const styles = StyleSheet.create({
@@ -13,4 +18,7 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "#000",
   },
+  groundImage: {
+
+  }
 });

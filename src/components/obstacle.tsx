@@ -19,7 +19,7 @@ export default function Obstacle({ x, count }: Props) {
       {Array.from({ length: count }).map((_, index) => (
         <Image
           key={index}
-          source={require("@/assets/images/cacto.jpg")}
+          source={require("@/assets/images/cactus.png")}
           style={styles.obstacleImage}
         />
       ))}
@@ -32,6 +32,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: GAME_CONFIG.groundBottom,
     flexDirection: "row",
+    zIndex: 2,
   },
 
   obstacleImage: {

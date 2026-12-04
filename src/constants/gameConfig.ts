@@ -1,13 +1,13 @@
 
 export const GAME_CONFIG = {
-  groundBottom: 350,
+  groundBottom: 200,
 
   dino: {
     width: 40,
     height: 40,
     left: 40,
-    initialBottom: 352,
-    jumpHeight: 500,
+    initialBottom: 200,
+    jumpHeight: 350,
     jumpDuration: 350,
     fallDuration: 300,
   },
@@ -21,4 +21,16 @@ export const GAME_CONFIG = {
     maxGap: 700,
     maxCount: 3,
   },
+
+  frontMountains: {
+    speed: 5,
+    interval: 20
+  },
+
+  backMountains: {
+    speed: 3,
+    interval: 20
+  },
 };
+
+  
