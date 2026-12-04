@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import FrontMountains from "@/components/FrontMountains";
@@ -13,13 +13,25 @@ import { useBackgroundFrontMountains } from "@/hooks/useFrontMountains";
 import { useBackgroundBackMountains } from "@/hooks/useBackMountains";
 import useObstacles from "@/hooks/useObstacles";
 
+import useCollision from "@/hooks/useCollision";
+
+import GameOverScreen from "@/components/gameOverScreen";
+
 export default function HomeScreen() {
   const [gameStarted, setGameStarted] = useState(false);
+  const [gameOver, setGameOver] = useState(false);
 
-  const { dinoBottom, jump } = useDino();
-  const { obstacles } = useObstacles(gameStarted);
+  const { dinoBottom, jump, resetDino } = useDino();
+  const { obstacles, resetObstacles } = useObstacles(gameStarted);
+  const { collision, resetCollision } = useCollision(obstacles, dinoBottom);
 
-  // Função do pulo
+  useEffect(() => {
+    if (!collision) return;
+
+    console.log("COLISÃO DETECTADA! GAME OVER!");
+    setGameOver(true);
+  }, [collision]);
+
   const play = () => {
     setGameStarted(true);
   };
@@ -27,6 +39,15 @@ export default function HomeScreen() {
   const frontMountains = useBackgroundFrontMountains(gameStarted);
   const backMountains = useBackgroundBackMountains(gameStarted);
 
+  const restart = () => {
+    setGameOver(false);
+    resetCollision();
+    resetObstacles();
+    resetDino();
+  };
+  if (gameOver) {
+    return <GameOverScreen onRestart={restart} />;
+  }
   if (!gameStarted) {
     return <StartScreen onPlay={play} />;
   }

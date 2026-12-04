@@ -16,7 +16,7 @@ export const GAME_CONFIG = {
     width: 32,
     height: 45,
     speed: 2,
-    interval: 16,
+    interval: 1,
     minGap: 300,
     maxGap: 700,
     maxCount: 3,
