@@ -23,7 +23,7 @@ export function useBackgroundFrontMountains(gameStarted: boolean) {
 
         if (newX + mountainWidth <= 0) {
           const rightMostMountain = Math.max(
-            ...prevMountain.map((item) => item.x)
+            ...prevMountain.map((item) => item.x - 15)
           )
 
           return {

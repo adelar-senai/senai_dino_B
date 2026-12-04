@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import FrontMountains from "@/components/FrontMountains";
+import BackMountains from "@/components/BackMountains";
 import Dino from "@/components/dino";
 import Ground from "@/components/ground";
 import Obstacle from "@/components/obstacle";
@@ -9,6 +10,7 @@ import StartScreen from "@/components/startScreen";
 
 import useDino from "@/hooks/useDino";
 import { useBackgroundFrontMountains } from "@/hooks/useFrontMountains";
+import { useBackgroundBackMountains } from "@/hooks/useBackMountains";
 import useObstacles from "@/hooks/useObstacles";
 
 export default function HomeScreen() {
@@ -22,7 +24,8 @@ export default function HomeScreen() {
     setGameStarted(true);
   };
 
-  const mountains = useBackgroundFrontMountains(gameStarted);
+  const frontMountains = useBackgroundFrontMountains(gameStarted);
+  const backMountains = useBackgroundBackMountains(gameStarted);
 
   if (!gameStarted) {
     return <StartScreen onPlay={play} />;
@@ -39,8 +42,12 @@ export default function HomeScreen() {
 
         <Dino bottom={dinoBottom} />
 
-        {mountains.map((item) => (
+        {frontMountains.map((item) => (
           <FrontMountains key={item.id} x={item.x} />
+        ))}
+
+        {backMountains.map((item) => (
+          <BackMountains key={item.id} x={item.x} />
         ))}
       </Pressable>
     </View>

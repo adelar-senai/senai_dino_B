@@ -1,5 +1,4 @@
 import { Image, StyleSheet, View } from "react-native";
-import { GAME_CONFIG } from "../constants/gameConfig";
 
 type Props = {
   x: number;
@@ -26,7 +25,7 @@ const styles = StyleSheet.create({
   frontMountain: {
     position: "absolute",
     bottom: 202,
-    zIndex: 0,
+    zIndex: 1,
   },
 
   frontMountainImage: {
