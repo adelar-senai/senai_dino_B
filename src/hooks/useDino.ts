@@ -1,8 +1,9 @@
+
 import { useRef, useState } from "react";
 import { Animated } from "react-native";
 import { GAME_CONFIG } from "../constants/gameConfig";
 
-export default function useDino() {
+export default function useDino(score: number = 0) {
   const dinoBottom = useRef(
     new Animated.Value(GAME_CONFIG.dino.initialBottom),
   ).current;
@@ -14,6 +15,10 @@ export default function useDino() {
 
   const [isJumping, setIsJumping] = useState(false);
 
+  // A altura aumenta gradualmente conforme o score.
+  const jumpHeight =
+    GAME_CONFIG.dino.jumpHeight + Math.min(score * 0.15, 40);
+
   const jump = () => {
     if (isJumping) return;
 
@@ -21,7 +26,7 @@ export default function useDino() {
 
     Animated.sequence([
       Animated.timing(dinoBottom, {
-        toValue: GAME_CONFIG.dino.jumpHeight,
+        toValue: jumpHeight,
         duration: GAME_CONFIG.dino.jumpDuration,
         useNativeDriver: false,
       }),

@@ -1,3 +1,4 @@
+import { GAME_CONFIG } from "@/constants/gameConfig";
 import { Image, StyleSheet, View } from "react-native";
 
 type Props = {
@@ -24,13 +25,13 @@ export default function FrontMountains({x}: Props) {
 const styles = StyleSheet.create({
   frontMountain: {
     position: "absolute",
-    bottom: 202,
-    zIndex: 1,
+    bottom: GAME_CONFIG.frontMountains.bottom,
+    zIndex: GAME_CONFIG.frontMountains.zIndex,
   },
 
   frontMountainImage: {
-    width: 1774,
-    height: 887,
+    width: GAME_CONFIG.frontMountains.width,
+    height: GAME_CONFIG.frontMountains.height,
   },
 })
 

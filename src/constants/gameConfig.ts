@@ -1,13 +1,13 @@
 
 export const GAME_CONFIG = {
-  groundBottom: 200,
+  groundBottom: 100,
 
   dino: {
     width: 40,
     height: 40,
     left: 40,
-    initialBottom: 200,
-    jumpHeight: 350,
+    initialBottom: 100,
+    jumpHeight: 290,
     jumpDuration: 350,
     fallDuration: 300,
   },
@@ -24,13 +24,24 @@ export const GAME_CONFIG = {
 
   frontMountains: {
     speed: 5,
-    interval: 20
+    interval: 20,
+    position: "absolute",
+    bottom: 102,
+    zIndex: 1,
+    width: 1774,
+    height: 887,
   },
 
   backMountains: {
     speed: 3,
-    interval: 20
+    interval: 20,
+    position: "absolute",
+    bottom: 182,
+    zIndex: 0,
+    width: 1774,
+    height: 887,
   },
-};
+}
+
 
   
