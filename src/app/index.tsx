@@ -7,15 +7,14 @@ import Dino from "@/components/dino";
 import Ground from "@/components/ground";
 import Obstacle from "@/components/obstacle";
 import StartScreen from "@/components/startScreen";
+import GameOverScreen from "@/components/gameOverScreen";
+import BackgroundSky from "@/components/Sky";
 
 import useDino from "@/hooks/useDino";
 import { useBackgroundFrontMountains } from "@/hooks/useFrontMountains";
 import { useBackgroundBackMountains } from "@/hooks/useBackMountains";
 import useObstacles from "@/hooks/useObstacles";
-
 import useCollision from "@/hooks/useCollision";
-
-import GameOverScreen from "@/components/gameOverScreen";
 
 export default function HomeScreen() {
   const [gameStarted, setGameStarted] = useState(false);
@@ -70,6 +69,8 @@ export default function HomeScreen() {
         {backMountains.map((item) => (
           <BackMountains key={item.id} x={item.x} />
         ))}
+
+        <BackgroundSky />
       </Pressable>
     </View>
   );

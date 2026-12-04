@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: GAME_CONFIG.groundBottom,
     flexDirection: "row",
-    zIndex: 2,
+    zIndex: 3,
   },
 
   obstacleImage: {

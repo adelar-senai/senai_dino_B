@@ -31,6 +31,11 @@ export const GAME_CONFIG = {
     speed: 3,
     interval: 20
   },
+
+  ground: {
+    speed: 2,
+    interval: 1
+  }
 };
 
   

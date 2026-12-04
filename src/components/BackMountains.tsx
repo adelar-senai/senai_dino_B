@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
   backMountain: {
     position: "absolute",
     bottom: 240,
-    zIndex: 0,
+    zIndex: 1,
   },
 
   backMountainImage: {
