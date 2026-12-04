@@ -33,11 +33,11 @@ export default function useCollision(
 
     const isColliding = obstacles.some((obstacle) => {
       const cactoLeft = obstacle.x;
-      const cactoWidth = obstacle.count * GAME_CONFIG.obstacle.width;
+      const cactoWidth = obstacle.count * GAME_CONFIG.obstacle.width * 0.70;
       const cactoRight = cactoLeft + cactoWidth;
 
       const cactoBottom = GAME_CONFIG.groundBottom;
-      const cactoTop = cactoBottom + GAME_CONFIG.obstacle.height;
+      const cactoTop = cactoBottom + GAME_CONFIG.obstacle.height * 0.70;
 
       const horizontalCollision =
         dinoLeft < cactoRight && dinoRight > cactoLeft;
