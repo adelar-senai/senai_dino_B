@@ -36,7 +36,7 @@ export default function HomeScreen() {
     setGameOver(false);
     resetCollision();
     resetObstacles();
-    resetDino();
+    resetDino();  
   };
   if (gameOver) {
     return <GameOverScreen onRestart={restart} />;
