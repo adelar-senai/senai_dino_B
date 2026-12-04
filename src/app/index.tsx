@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
+import FrontMountains from "@/components/FrontMountains";
 import Dino from "@/components/dino";
-import Obstacle from "@/components/obstacle";
 import Ground from "@/components/ground";
+import Obstacle from "@/components/obstacle";
 import StartScreen from "@/components/startScreen";
 
 import useDino from "@/hooks/useDino";
+import { useBackgroundFrontMountains } from "@/hooks/useFrontMountains";
 import useObstacles from "@/hooks/useObstacles";
 
 export default function HomeScreen() {
@@ -15,12 +17,12 @@ export default function HomeScreen() {
   const { dinoBottom, jump } = useDino();
   const { obstacles } = useObstacles(gameStarted);
 
-  const dinoBottom = useRef(new Animated.Value(352)).current;
-
   // Função do pulo
   const play = () => {
     setGameStarted(true);
   };
+
+  const mountains = useBackgroundFrontMountains(gameStarted);
 
   if (!gameStarted) {
     return <StartScreen onPlay={play} />;
@@ -36,6 +38,10 @@ export default function HomeScreen() {
         ))}
 
         <Dino bottom={dinoBottom} />
+
+        {mountains.map((item) => (
+          <FrontMountains key={item.id} x={item.x} />
+        ))}
       </Pressable>
     </View>
   );
