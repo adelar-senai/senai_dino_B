@@ -13,6 +13,10 @@ export default function GameOverScreen({ onRestart }: Props) {
           style={styles.playButtonImage}
         />
       </Pressable>
+              <Image
+          source={require("@/assets/images/gameOver.png")}
+          style={styles.GameOver}
+        />
     </View>
   );
 }
@@ -30,6 +34,7 @@ const styles = StyleSheet.create({
     height: 200,
     justifyContent: "center",
     alignItems: "center",
+    zIndex: 1
   },
 
   playButtonImage: {
@@ -37,4 +42,13 @@ const styles = StyleSheet.create({
     height: "100%",
     resizeMode: "contain",
   },
-});
+  GameOver: {
+
+    width: "100%",
+    height: "100%",
+    resizeMode: "cover",
+    position: "absolute",
+    zIndex: 0
+  },
+  }
+);
