@@ -7,18 +7,21 @@ type ObstacleData = {
   count: number;
 };
 
-export default function useObstacles(gameStarted: boolean) {
+export default function useObstacles(gameStarted: boolean, score: number) {
   const [obstacles, setObstacles] = useState<ObstacleData[]>([
-    { id: 1, x: 400, count: 1 },
-    { id: 2, x: 800, count: 3 },
-    { id: 3, x: 1200, count: 2 },
+    { id: 1, x: 1000, count: 1 },
+    { id: 2, x: 1500, count: 3 },
+    { id: 3, x: 2000, count: 2 },
   ]);
 
   const initialObstacles: ObstacleData[] = [
-    { id: 1, x: 400, count: 1 },
-    { id: 2, x: 800, count: 3 },
-    { id: 3, x: 1200, count: 2 },
+     {id: 1, x: 1000, count: 1 },
+     {id: 2, x: 1500, count: 3 },
+     {id: 3, x: 2000, count: 2 },
   ];
+
+  const speed = GAME_CONFIG.obstacle.speed + score * 0.015;
+
   const resetObstacles = () => {
     setObstacles(initialObstacles);
   };
@@ -33,7 +36,7 @@ export default function useObstacles(gameStarted: boolean) {
       );
 
       return prevObstacles.map((obstacle) => {
-        const newX = obstacle.x - GAME_CONFIG.obstacle.speed;
+        const newX = obstacle.x - speed;
 
         if (newX + obstacle.count * GAME_CONFIG.obstacle.width <= 0) {
           const randomCount =
@@ -66,7 +69,7 @@ export default function useObstacles(gameStarted: boolean) {
     const interval = setInterval(moveObstacles, GAME_CONFIG.obstacle.interval);
 
     return () => clearInterval(interval);
-  }, [gameStarted]);
+  }, [gameStarted, speed]);
 
   return {
     obstacles,

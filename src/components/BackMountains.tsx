@@ -1,4 +1,5 @@
 import { Image, StyleSheet, View } from "react-native";
+import { GAME_CONFIG } from "@/constants/gameConfig";
 
 type Props = {
   x: number;
@@ -24,13 +25,13 @@ export default function BackMountains({x}: Props) {
 const styles = StyleSheet.create({
   backMountain: {
     position: "absolute",
-    bottom: 240,
-    zIndex: 0,
+    bottom: GAME_CONFIG.backMountains.bottom,
+    zIndex: GAME_CONFIG.backMountains.zIndex,
   },
 
   backMountainImage: {
-    width: 1774,
-    height: 887,
+    width: GAME_CONFIG.backMountains.width,
+    height: GAME_CONFIG.backMountains.height,
   },
 })
 
