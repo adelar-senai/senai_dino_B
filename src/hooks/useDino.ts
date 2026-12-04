@@ -15,9 +15,8 @@ export default function useDino(score: number = 0) {
 
   const [isJumping, setIsJumping] = useState(false);
 
-  // A altura aumenta gradualmente conforme o score.
   const jumpHeight =
-    GAME_CONFIG.dino.jumpHeight + Math.min(score * 0.15, 40);
+    GAME_CONFIG.dino.jumpHeight + Math.min(score * 0.15, 60);
 
   const jump = () => {
     if (isJumping) return;

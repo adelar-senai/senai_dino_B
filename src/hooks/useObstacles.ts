@@ -15,12 +15,12 @@ export default function useObstacles(gameStarted: boolean, score: number) {
   ]);
 
   const initialObstacles: ObstacleData[] = [
-     {id: 1, x: 1000, count: 1 },
-     {id: 2, x: 1500, count: 3 },
-     {id: 3, x: 2000, count: 2 },
+    { id: 1, x: 1000, count: 1 },
+    { id: 2, x: 1500, count: 3 },
+    { id: 3, x: 2000, count: 2 },
   ];
 
-  const speed = GAME_CONFIG.obstacle.speed + score * 0.015;
+  const speed = GAME_CONFIG.obstacle.speed + score * 0.01;
 
   const resetObstacles = () => {
     setObstacles(initialObstacles);
@@ -42,11 +42,11 @@ export default function useObstacles(gameStarted: boolean, score: number) {
           const randomCount =
             Math.floor(Math.random() * GAME_CONFIG.obstacle.maxCount) + 1;
 
+          const dynamicMinGap = GAME_CONFIG.obstacle.minGap + score * 0.8;
+          const dynamicMaxGap = GAME_CONFIG.obstacle.maxGap + score * 1.2;
           const randomGap =
-            Math.floor(
-              Math.random() *
-                (GAME_CONFIG.obstacle.maxGap - GAME_CONFIG.obstacle.minGap),
-            ) + GAME_CONFIG.obstacle.minGap;
+            Math.floor(Math.random() * (dynamicMaxGap - dynamicMinGap)) +
+            dynamicMinGap;
 
           return {
             ...obstacle,
