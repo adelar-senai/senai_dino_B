@@ -20,6 +20,7 @@ export const GAME_CONFIG = {
     minGap: 300,
     maxGap: 700,
     maxCount: 3,
+    
   },
 
   frontMountains: {
@@ -27,7 +28,7 @@ export const GAME_CONFIG = {
     interval: 20,
     position: "absolute",
     bottom: 102,
-    zIndex: 1,
+    zIndex: 2,
     width: 1774,
     height: 887,
   },
@@ -37,7 +38,7 @@ export const GAME_CONFIG = {
     interval: 20,
     position: "absolute",
     bottom: 182,
-    zIndex: 0,
+    zIndex: 1,
     width: 1774,
     height: 887,
   },
