@@ -1,5 +1,6 @@
-  import { useEffect, useState } from "react";
-  import { Pressable, StyleSheet, View, Text } from "react-native";
+
+import { useEffect, useState } from "react";
+import { Pressable, StyleSheet, View, Text } from "react-native";
 
 import FrontMountains from "@/components/FrontMountains";
 import BackMountains from "@/components/BackMountains";
@@ -35,65 +36,42 @@ export default function HomeScreen() {
     return () => clearInterval(timer);
   }, [gameStarted, gameOver]);
 
+  useEffect(() => {
+    if (!collision) return;
 
-    useEffect(() => {
-      if (!collision) return;
+    console.log("COLISÃO DETECTADA! GAME OVER!");
+    setGameOver(true);
+  }, [collision]);
 
-      console.log("COLISÃO DETECTADA! GAME OVER!");
-      setGameOver(true);
-    }, [collision]);
+  const play = () => {
+    setGameStarted(true);
+    setScore(0);
+  };
 
-    const play = () => {
-      setGameStarted(true);
-      setScore(0);
-    };
+  const frontMountains = useBackgroundFrontMountains(gameStarted);
+  const backMountains = useBackgroundBackMountains(gameStarted);
 
-    const frontMountains = useBackgroundFrontMountains(gameStarted);
-    const backMountains = useBackgroundBackMountains(gameStarted);
+  const restart = () => {
+    setGameOver(false);
+    resetCollision();
+    resetObstacles();
+    resetDino();
+    setScore(0);
+  };
 
-    const restart = () => {
-      setGameOver(false);
-      resetCollision();
-      resetObstacles();
-      resetDino();  
-      setScore(0);
-    };
-    if (gameOver) {
-      return <GameOverScreen onRestart={restart} />;
-    }
-    if (!gameStarted) {
-      return <StartScreen onPlay={play} />;
-    }
+  if (gameOver) {
+    return <GameOverScreen onRestart={restart} />;
+  }
 
-    return (
-      <View style={styles.container}>
-        <Pressable style={styles.gameContainer} onPress={jump}>
-          <Text style={styles.score}>
-    SCORE: {score}
-  </Text>
-          <Ground />
-
-          {obstacles.map((obstacle) => (
-            <Obstacle key={obstacle.id} x={obstacle.x} count={obstacle.count} />
-          ))}
-
-          <Dino bottom={dinoBottom} />
-
-          {frontMountains.map((item) => (
-            <FrontMountains key={item.id} x={item.x} />
-          ))}
-
-          {backMountains.map((item) => (
-            <BackMountains key={item.id} x={item.x} />
-          ))}
-        </Pressable>
-      </View>
-    );
+  if (!gameStarted) {
+    return <StartScreen onPlay={play} />;
   }
 
   return (
     <View style={styles.container}>
       <Pressable style={styles.gameContainer} onPress={jump}>
+        <Text style={styles.score}>SCORE: {score}</Text>
+
         <Ground />
 
         {obstacles.map((obstacle) => (
@@ -127,19 +105,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     position: "relative",
     overflow: "hidden",
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      justifyContent: "center",
-    },
+  },
 
-    gameContainer: {
-      flex: 1,
-      backgroundColor: "#fff",
-      position: "relative",
-      overflow: "hidden",
-    },
-    score: {
+  score: {
     position: "absolute",
     top: 30,
     right: 30,
@@ -148,4 +116,4 @@ const styles = StyleSheet.create({
     color: "#333",
     zIndex: 10,
   },
-  });
+});
