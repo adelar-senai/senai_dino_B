@@ -1,6 +1,5 @@
 import { GAME_CONFIG } from "@/constants/gameConfig";
-import { useRef, useState, useEffect } from "react";
-import { Animated, Image, useWindowDimensions } from "react-native";
+import { useState, useEffect } from "react";
 
 type mountainData = {
   id: number;
