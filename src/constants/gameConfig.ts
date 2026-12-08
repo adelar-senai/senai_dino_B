@@ -7,9 +7,9 @@ export const GAME_CONFIG = {
     height: 40,
     left: 40,
     initialBottom: 100,
-    jumpHeight: 290,
-    jumpDuration: 350,
-    fallDuration: 300,
+    jumpHeight: 220,
+    jumpDuration: 210,
+    fallDuration: 200,
   },
 
   obstacle: {
