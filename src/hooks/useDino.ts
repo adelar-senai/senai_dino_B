@@ -30,7 +30,7 @@ export default function useDino(score: number = 0) {
         useNativeDriver: false,
       }),
 
-      Animated.delay(70),
+      Animated.delay(50),
 
       Animated.timing(dinoBottom, {
         toValue: GAME_CONFIG.dino.initialBottom,
